@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ Thống Quản Lý Đồ Tái Sử Dụng</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; padding: 40px 20px; background-color: #f4f6f9; color: #333; }
+        .container { max-width: 1150px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .header-section { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #edf2f7; padding-bottom: 20px; margin-bottom: 25px; }
+        h2 { margin: 0; font-size: 24px; color: #1a202c; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .btn-add { padding: 10px 20px; background-color: #319795; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; transition: all 0.2s; }
+        .btn-add:hover { background-color: #2c7a7b; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 14px 16px; text-align: left; font-size: 14px; border-bottom: 1px solid #e2e8f0; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: 600; text-transform: uppercase; font-size: 12px; }
+        tr:hover { background-color: #f8fafc; }
+        .badge-id { background-color: #edf2f7; color: #4a5568; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+        .btn-delete { color: #e53e3e; text-decoration: none; font-weight: 600; padding: 6px 12px; border-radius: 4px; }
+        .btn-delete:hover { background-color: #fff5f5; }
+        .empty-row { text-align: center; color: #718096; padding: 30px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-section">
+        <h2>♻️ Quản Lý Đồ Tái Sử Dụng Trong Trường Học</h2>
+        <a th:href="@{/them-moi}" class="btn-add">➕ Đăng Ký Vật Phẩm Mới</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th style="width: 80px;">ID</th>
+            <th>Tên Vật Phẩm</th>
+            <th>Danh Mục</th>
+            <th>Tình Trạng</th>
+            <th>MSSV</th>
+            <th>Người Quyên Góp</th>
+            <th style="text-align: center; width: 180px;">Hành Động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(danhSachDo)}">
+            <td colspan="7" class="empty-row">Chưa có vật phẩm nào được đăng ký.</td>
+        </tr>
+        <tr th:each="vp : ${danhSachDo}">
+            <td><span class="badge-id" th:text="${vp.id}"></span></td>
+            <td style="font-weight: 500; color: #2d3748;" th:text="${vp.ten}"></td>
+            <td th:text="${vp.danhMuc}"></td>
+            <td th:text="${vp.tinhTrang}"></td>
+            <td style="font-weight: 600; color: #2b6cb0;" th:text="${vp.maSoSinhVien}"></td>
+            <td th:text="${vp.nguoiQuyenGop}"></td>
+            <td style="text-align: center;">
+                <!-- ĐỦ NÚT SỬA -->
+                <a th:href="@{/sua/{id}(id=${vp.id})}"
+                   style="color: #3182ce; text-decoration: none; font-weight: 600; margin-right: 10px; padding: 6px 12px; border-radius: 4px;"
+                   onmouseover="this.style.backgroundColor='#ebf8ff'" onmouseout="this.style.backgroundColor='transparent'">✏️ Sửa</a>
+                <!-- ĐỦ NÚT XÓA -->
+                <a th:href="@{/xoa/{id}(id=${vp.id})}" class="btn-delete"
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa vật phẩm này không?')">❌ Xóa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
